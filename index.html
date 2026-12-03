@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>奶茶智能模拟制作系统</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 首页 -->
+    <div id="home-page" class="container">
+        <h1><span class="title-icon">🧋</span> 奶茶智能模拟制作系统 <span class="title-icon">🧋</span></h1>
+        <p class="subtitle">选一杯喜欢的，看它一点点做出来吧～</p>
+        <div id="card-list" class="card-list"></div>
+    </div>
+
+    <!-- 制作页面 -->
+    <div id="make-page" class="make-page hidden">
+        <button id="btn-back" class="btn-back">← 回去再选选</button>
+        <div class="make-content">
+            <div class="make-left">
+                <h3>📋 制作步骤</h3>
+                <div id="step-mascot" class="step-mascot">
+                    <div class="mascot-face" id="mascot-face">
+                        <div class="mascot-eyes">
+                            <span class="mascot-eye"></span>
+                            <span class="mascot-eye"></span>
+                        </div>
+                        <div class="mascot-mouth"></div>
+                    </div>
+                </div>
+                <p id="step-text" class="step-text">请选择一个奶茶开始制作</p>
+                <!-- 模式切换按钮 -->
+                <div class="mode-buttons">
+                    <button id="btn-auto" class="mode-btn active">🔄 自动播放</button>
+                    <button id="btn-manual" class="mode-btn">👆 手动播放</button>
+                </div>
+                <button id="btn-next" class="btn-next hidden">下一步 →</button>
+            </div>
+            <div class="make-center">
+                <!-- ★ 场景容器：所有容器 + 杯子 + 流柱统一在此定位 ★ -->
+                <div id="scene" class="scene">
+                    <!-- 茶壶 - 左侧 -->
+                    <div id="teapot" class="pour-container teapot hidden">
+                        <div class="teapot-handle"></div>
+                        <div class="teapot-lid"></div>
+                        <div class="teapot-body">
+                            <div class="container-face">
+                                <span class="face-eye"></span>
+                                <span class="face-eye"></span>
+                                <span class="face-mouth"></span>
+                            </div>
+                            <span class="container-label">TEA</span>
+                        </div>
+                        <div class="teapot-spout"></div>
+                    </div>
+
+                    <!-- 牛奶盒 - 右上 -->
+                    <div id="milk-box" class="pour-container milk-box hidden">
+                        <div class="box-top"></div>
+                        <div class="box-body">
+                            <div class="container-face">
+                                <span class="face-eye"></span>
+                                <span class="face-eye"></span>
+                                <span class="face-mouth"></span>
+                            </div>
+                            <span class="container-label">MILK</span>
+                        </div>
+                        <div class="box-spout"></div>
+                    </div>
+
+                    <!-- 糖罐 - 右中上 -->
+                    <div id="sugar-jar" class="pour-container sugar-jar hidden">
+                        <div class="jar-lid"></div>
+                        <div class="jar-body">
+                            <div class="container-face">
+                                <span class="face-eye"></span>
+                                <span class="face-eye"></span>
+                                <span class="face-mouth"></span>
+                            </div>
+                            <span class="container-label">SUGAR</span>
+                        </div>
+                        <div class="jar-spout"></div>
+                    </div>
+
+                    <!-- 果酱瓶 - 右中下 -->
+                    <div id="jam-bottle" class="pour-container jam-bottle hidden">
+                        <div class="bottle-cap"></div>
+                        <div class="bottle-neck"></div>
+                        <div class="bottle-body">
+                            <div class="container-face">
+                                <span class="face-eye"></span>
+                                <span class="face-eye"></span>
+                                <span class="face-mouth"></span>
+                            </div>
+                            <span class="container-label">JAM</span>
+                        </div>
+                    </div>
+
+                    <!-- 小料碗 - 右上 -->
+                    <div id="topping-bowl" class="pour-container topping-bowl hidden">
+                        <div class="bowl-pearls" id="bowl-pearls"></div>
+                        <div class="container-face">
+                            <span class="face-eye"></span>
+                            <span class="face-eye"></span>
+                            <span class="face-mouth"></span>
+                        </div>
+                    </div>
+
+                    <!-- 奶茶杯 -->
+                    <div id="cup" class="cup">
+                        <div class="cup-face">
+                            <div class="cup-eyes">
+                                <span class="cup-eye"></span>
+                                <span class="cup-eye"></span>
+                            </div>
+                            <div class="cup-mouth"></div>
+                            <span class="cup-blush cup-blush-l"></span>
+                            <span class="cup-blush cup-blush-r"></span>
+                        </div>
+                        <!-- 杯内液面 - 仅通过 height 变化模拟液体增加 -->
+                        <div id="cup-liquid" class="cup-liquid"></div>
+                        <div id="cup-particles" class="cup-particles"></div>
+                        <div id="cup-seal" class="cup-seal"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="make-right">
+                <h3>📝 配方信息</h3>
+                <div id="recipe-info" class="recipe-info">
+                    <p class="recipe-placeholder">请选择一个奶茶开始制作</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 制作成功遮罩 -->
+    <div id="success-overlay" class="success-overlay hidden">
+        <div class="success-box">
+            <img id="success-image" src="" alt="" class="success-image">
+            <p class="success-text">恭喜您制作完成</p>
+            <p id="success-tea-name" class="success-tea-name"></p>
+            <button id="btn-remake" class="btn-remake">再来一杯 🔄</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

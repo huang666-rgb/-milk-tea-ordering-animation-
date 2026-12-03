@@ -1,0 +1,997 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ========== 全局基础样式 - 扁平卡通风格 ========== */
+body {
+    font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+    background-color: #FFF0F5;
+    color: #5B4A3F;
+    min-height: 100vh;
+}
+
+/* ========== 首页 ========== */
+.container {
+    text-align: center;
+    padding: 48px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+h1 {
+    font-size: 2.4rem;
+    color: #FF6B9D;
+    margin-bottom: 12px;
+    letter-spacing: 2px;
+}
+
+.title-icon {
+    display: inline-block;
+    animation: wiggle 2s ease-in-out infinite;
+}
+
+@keyframes wiggle {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(-8deg); }
+    75% { transform: rotate(8deg); }
+}
+
+.subtitle {
+    font-size: 1.15rem;
+    color: #9B8A9E;
+    margin-bottom: 36px;
+}
+
+/* ========== 奶茶卡片 - 扁平卡通 ========== */
+.card-list {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 28px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.card {
+    background: #FFFFFF;
+    border: 3px solid #FFD1DC;
+    border-radius: 28px;
+    box-shadow: 0 8px 16px rgba(255, 107, 157, 0.2);
+    padding: 20px;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 3/4;
+}
+
+.card:hover {
+    transform: scale(1.06);
+    box-shadow: 0 14px 28px rgba(255, 107, 157, 0.35);
+    border-color: #FF6B9D;
+}
+
+.card:active {
+    transform: scale(1.02);
+    box-shadow: 0 6px 12px rgba(255, 107, 157, 0.2);
+}
+
+.card-image {
+    width: 100%;
+    height: 75%;
+    object-fit: cover;
+    border-radius: 20px;
+    margin-bottom: 14px;
+    background: linear-gradient(135deg, #FFF0F5 0%, #FFE4EC 100%);
+}
+
+.card-name {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #FF6B9D;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+}
+
+/* 卡片循环配色 */
+.card:nth-child(5n+1) { 
+    border-color: #FFD1DC; 
+    box-shadow: 0 6px 12px rgba(255, 107, 157, 0.2); 
+}
+.card:nth-child(5n+1):hover { 
+    border-color: #FF6B9D; 
+    box-shadow: 0 12px 24px rgba(255, 107, 157, 0.35); 
+}
+.card:nth-child(5n+2) { 
+    border-color: #D1F0FF; 
+    box-shadow: 0 6px 12px rgba(77, 150, 255, 0.2); 
+}
+.card:nth-child(5n+2):hover { 
+    border-color: #4D96FF; 
+    box-shadow: 0 12px 24px rgba(77, 150, 255, 0.35); 
+}
+.card:nth-child(5n+2) .card-name { color: #4D96FF; }
+.card:nth-child(5n+3) { 
+    border-color: #D4EDDA; 
+    box-shadow: 0 6px 12px rgba(107, 203, 119, 0.2); 
+}
+.card:nth-child(5n+3):hover { 
+    border-color: #6BCB77; 
+    box-shadow: 0 12px 24px rgba(107, 203, 119, 0.35); 
+}
+.card:nth-child(5n+3) .card-name { color: #6BCB77; }
+.card:nth-child(5n+4) { 
+    border-color: #FFF3CD; 
+    box-shadow: 0 6px 12px rgba(255, 217, 61, 0.2); 
+}
+.card:nth-child(5n+4):hover { 
+    border-color: #FFD93D; 
+    box-shadow: 0 12px 24px rgba(255, 217, 61, 0.35); 
+}
+.card:nth-child(5n+4) .card-name { color: #E6A800; }
+.card:nth-child(5n+5) { 
+    border-color: #FFE0CC; 
+    box-shadow: 0 6px 12px rgba(255, 140, 66, 0.2); 
+}
+.card:nth-child(5n+5):hover { 
+    border-color: #FF8C42; 
+    box-shadow: 0 12px 24px rgba(255, 140, 66, 0.35); 
+}
+.card:nth-child(5n+5) .card-name { color: #FF8C42; }
+
+/* 隐藏工具类 */
+.hidden {
+    display: none !important;
+}
+
+/* ========== 制作页面 ========== */
+.make-page {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* ========== 统一按钮样式 - 圆润卡通 ========== */
+.btn-back,
+.btn-remake {
+    border-radius: 50px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    padding: 12px 28px;
+    transition: background 0.2s, transform 0.15s, box-shadow 0.15s;
+    border: 3px solid transparent;
+}
+
+.btn-back {
+    background: #FFFFFF;
+    border-color: #FF6B9D;
+    color: #FF6B9D;
+    margin-bottom: 24px;
+    box-shadow: 0 4px 0 #FFD1DC;
+}
+
+.btn-back:hover {
+    background: #FF6B9D;
+    color: #FFF;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 0 #FFD1DC;
+}
+
+.btn-back:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 #FFD1DC;
+}
+
+.btn-remake {
+    background: #FF6B9D;
+    color: #FFF;
+    border-color: #FF6B9D;
+    box-shadow: 0 4px 0 #CC5580;
+}
+
+.btn-remake:hover {
+    background: #FF85B1;
+    border-color: #FF85B1;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 0 #CC5580;
+}
+
+.btn-remake:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 #CC5580;
+}
+
+.make-content {
+    display: flex;
+    gap: 24px;
+    align-items: stretch;
+    min-height: 520px;
+}
+
+.make-left,
+.make-right {
+    flex: 1;
+    background: #FFFFFF;
+    border: 3px solid #FFD1DC;
+    border-radius: 24px;
+    box-shadow: 0 4px 0 #FFD1DC;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.make-left h3,
+.make-right h3 {
+    color: #FF6B9D;
+    margin-bottom: 16px;
+    font-size: 1.15rem;
+}
+
+/* ========== 制作中央场景 ========== */
+.make-center {
+    flex: 2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    min-height: 520px;
+}
+
+/* ========== ★ 场景容器 - 所有元素统一定位基准 ★ ========== */
+.scene {
+    position: relative;
+    width: 500px;
+    height: 480px;
+}
+
+/* ========== 模式切换按钮 ========== */
+.mode-buttons {
+    display: flex;
+    gap: 8px;
+    margin-top: 16px;
+}
+
+.mode-btn {
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    padding: 8px 16px;
+    border: 2px solid #FFD1DC;
+    background: #FFFFFF;
+    color: #9B8A9E;
+    transition: all 0.2s;
+}
+
+.mode-btn.active {
+    background: #FF6B9D;
+    color: #FFF;
+    border-color: #FF6B9D;
+    box-shadow: 0 3px 0 #CC5580;
+}
+
+.mode-btn:hover:not(.active) {
+    border-color: #FF6B9D;
+    color: #FF6B9D;
+}
+
+.btn-next {
+    margin-top: 12px;
+    border-radius: 50px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    padding: 10px 24px;
+    background: #4D96FF;
+    color: #FFF;
+    border: 3px solid #4D96FF;
+    box-shadow: 0 4px 0 #3A7BD5;
+    transition: all 0.2s;
+}
+
+.btn-next:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 0 #3A7BD5;
+}
+
+.btn-next:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 #3A7BD5;
+}
+
+.btn-next:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: 0 4px 0 #3A7BD5;
+}
+
+/* ========== 步骤吉祥物 - 可爱容器 ========== */
+.step-mascot {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: #FFF3CD;
+    border: 3px solid #FFD93D;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 16px;
+    box-shadow: 0 4px 0 #FFD93D;
+    transition: background 0.4s, border-color 0.4s, box-shadow 0.4s;
+}
+
+.step-mascot.mascot-tea { background: #FFE0CC; border-color: #FF8C42; box-shadow: 0 4px 0 #FF8C42; }
+.step-mascot.mascot-milk { background: #F0F0F0; border-color: #B0B0B0; box-shadow: 0 4px 0 #B0B0B0; }
+.step-mascot.mascot-sugar { background: #FFF3CD; border-color: #FFD93D; box-shadow: 0 4px 0 #FFD93D; }
+.step-mascot.mascot-material { background: #FFE0CC; border-color: #FF8C42; box-shadow: 0 4px 0 #FF8C42; }
+.step-mascot.mascot-topping { background: #E8D5F5; border-color: #B388EB; box-shadow: 0 4px 0 #B388EB; }
+.step-mascot.mascot-seal { background: #FFD1DC; border-color: #FF6B9D; box-shadow: 0 4px 0 #FF6B9D; }
+
+.mascot-face { position: relative; width: 50px; height: 40px; }
+.mascot-eyes { display: flex; justify-content: space-between; padding: 0 6px; }
+.mascot-eye { display: block; width: 8px; height: 10px; background: #5B4A3F; border-radius: 50%; }
+.mascot-mouth { width: 14px; height: 7px; border-bottom: 3px solid #5B4A3F; border-radius: 0 0 50% 50%; margin: 4px auto 0; }
+
+.step-text {
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: #5B4A3F;
+    text-align: center;
+    font-weight: 600;
+}
+
+/* 杯子 - 绝对定位于 .scene 中央 */
+.cup {
+    width: 150px;
+    height: 230px;
+    border: 4px solid #5B4A3F;
+    border-radius: 12px 12px 32px 32px;
+    background: #FFF8F0;
+    position: absolute;
+    left: 175px;
+    top: 125px;
+    overflow: hidden;
+    box-shadow: 0 6px 0 #D4B896;
+    z-index: 10;
+}
+
+/* 杯把手 */
+.cup::before {
+    content: "";
+    position: absolute;
+    right: -32px;
+    top: 40px;
+    width: 30px;
+    height: 52px;
+    border: 4px solid #5B4A3F;
+    border-left: none;
+    border-radius: 0 16px 16px 0;
+    background: transparent;
+}
+
+/* ========== 杯子可爱表情 ========== */
+.cup-face {
+    position: absolute;
+    top: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    width: 80px;
+    text-align: center;
+}
+
+.cup-eyes { display: flex; justify-content: space-between; padding: 0 10px; margin-bottom: 4px; }
+.cup-eye { display: block; width: 12px; height: 14px; background: #5B4A3F; border-radius: 50%; position: relative; }
+.cup-eye::after { content: ""; position: absolute; top: 2px; right: 2px; width: 4px; height: 4px; background: #FFF; border-radius: 50%; }
+.cup-mouth { width: 18px; height: 9px; border-bottom: 3px solid #5B4A3F; border-radius: 0 0 50% 50%; margin: 0 auto; }
+.cup-blush { position: absolute; width: 16px; height: 10px; background: rgba(255, 107, 157, 0.35); border-radius: 50%; top: 28px; }
+.cup-blush-l { left: 8px; }
+.cup-blush-r { right: 8px; }
+
+/* 杯内液体 - 仅通过 height 变化模拟液面上升 */
+.cup-liquid {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 0;
+    border-radius: 0 0 28px 28px;
+    /* 只改变 height，不改变 top/left */
+}
+
+/* 杯内颗粒 */
+.cup-particles { position: absolute; bottom: 0; left: 0; width: 100%; height: 92%; pointer-events: none; opacity: 0; }
+
+/* ========== @keyframes 动画 - 杯内液面 (2s) - 仅改变 height 和 background-color ========== */
+@keyframes fill-tea {
+    from { height: 0px; background-color: transparent; }
+    to { height: 88px; background-color: #FF8C42; }
+}
+@keyframes fill-milk {
+    from { height: 88px; background-color: #FF8C42; }
+    to { height: 154px; background-color: #FFF0E0; }
+}
+@keyframes fill-sugar {
+    from { height: 154px; background-color: #FFF0E0; }
+    to { height: 154px; background-color: #FFECD2; }
+}
+@keyframes fill-material {
+    from { height: 154px; background-color: #FFECD2; }
+    to { height: 187px; background-color: #FFD8A8; }
+}
+@keyframes fill-topping {
+    from { height: 187px; background-color: #FFD8A8; }
+    to { height: 202px; background-color: #FFC078; }
+}
+
+/* 动画触发类 - 2s 时长 */
+.cup-liquid.anim-tea { animation: fill-tea 2s ease forwards; }
+.cup-liquid.anim-milk { animation: fill-milk 2s ease forwards; }
+.cup-liquid.anim-sugar { animation: fill-sugar 2s ease forwards; }
+.cup-liquid.anim-material { animation: fill-material 2s ease forwards; }
+.cup-liquid.anim-topping { animation: fill-topping 2s ease forwards; }
+
+/* ========== 封口膜 ========== */
+.cup-seal {
+    position: absolute;
+    top: 0;
+    left: -4px;
+    right: -4px;
+    height: 14px;
+    background: #FF6B9D;
+    border-radius: 6px 6px 0 0;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+.cup-seal.show { opacity: 1; }
+
+/* ========== 制作成功遮罩 ========== */
+.success-overlay {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(255, 107, 157, 0.35);
+    display: flex; justify-content: center; align-items: center;
+    z-index: 1000;
+    animation: overlay-in 0.4s ease;
+}
+@keyframes overlay-in { from { opacity: 0; } to { opacity: 1; } }
+
+.success-box {
+    background: #FFFFFF; border: 4px solid #FF6B9D; border-radius: 40px;
+    padding: 50px 70px; text-align: center;
+    box-shadow: 0 12px 30px rgba(255, 107, 157, 0.4);
+    animation: box-pop 0.5s ease;
+    max-width: 420px;
+}
+@keyframes box-pop {
+    0% { transform: scale(0.5); opacity: 0; }
+    60% { transform: scale(1.06); }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+.success-image {
+    width: 220px;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 24px;
+    margin: 0 auto 24px;
+    box-shadow: 0 10px 25px rgba(255, 107, 157, 0.35);
+    border: 4px solid #FFD1DC;
+}
+.success-text { font-size: 2.4rem; font-weight: 700; color: #FF6B9D; margin-bottom: 16px; }
+.success-tea-name {
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: #5B4A3F;
+    margin-bottom: 30px;
+}
+
+/* ============================================================ */
+/* ========== 倒入容器通用样式 ========== */
+/* ============================================================ */
+.pour-container {
+    position: absolute;
+    z-index: 20;
+    transition: transform 0.5s ease, opacity 0.3s ease;
+    opacity: 1;
+}
+
+/* 容器通用可爱表情 */
+.container-face {
+    position: absolute;
+    bottom: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.face-eye {
+    display: block;
+    width: 5px;
+    height: 6px;
+    background: #5B4A3F;
+    border-radius: 50%;
+}
+
+.face-mouth {
+    display: block;
+    width: 8px;
+    height: 4px;
+    border-bottom: 2px solid #5B4A3F;
+    border-radius: 0 0 50% 50%;
+    position: absolute;
+    bottom: -6px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+/* 容器标签 */
+.container-label {
+    position: absolute;
+    top: 6px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.55rem;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    padding: 1px 5px;
+    border-radius: 3px;
+    border: 1.5px solid;
+}
+
+/* ========== 杯子被倒入时轻微晃动 ========== */
+@keyframes cup-wobble {
+    0%, 100% { transform: translateX(0) rotate(0deg); }
+    20% { transform: translateX(-2px) rotate(-0.8deg); }
+    40% { transform: translateX(2px) rotate(0.8deg); }
+    60% { transform: translateX(-1.5px) rotate(-0.5deg); }
+    80% { transform: translateX(1px) rotate(0.4deg); }
+}
+
+/* 杯子被倒入时：液面上升 + 轻微晃动暗示「在倒」 */
+.cup.pouring {
+    animation: cup-wobble 0.6s ease-in-out infinite;
+}
+
+/* ============================================================ */
+/* ========== 茶壶 - 左上 ========== */
+/* ============================================================ */
+/* 茶壶 - 绝对定位于 .scene 左上 (固定 px) */
+.teapot {
+    left: 20px;
+    top: 20px;
+}
+
+.teapot.pouring {
+    transform: rotate(20deg);
+}
+
+/* 壶身 - 圆润壶形 */
+.teapot-body {
+    width: 90px;
+    height: 70px;
+    background: #FFE0CC;
+    border: 4px solid #D4883A;
+    border-radius: 14px 14px 50% 50%;
+    position: relative;
+    box-shadow: 0 4px 0 #D4883A;
+}
+
+.teapot .container-label {
+    color: #D4883A;
+    background: #FFF0E0;
+    border-color: #D4883A;
+}
+
+/* 壶嘴 - 从壶身右侧伸出 */
+.teapot-spout {
+    position: absolute;
+    right: -22px;
+    top: 6px;
+    width: 24px;
+    height: 14px;
+    background: #FFE0CC;
+    border: 4px solid #D4883A;
+    border-left: none;
+    border-radius: 0 10px 10px 0;
+}
+
+/* 壶嘴尖口 */
+.teapot-spout::after {
+    content: "";
+    position: absolute;
+    right: -4px;
+    top: -2px;
+    width: 8px;
+    height: 10px;
+    background: #D4883A;
+    border-radius: 0 6px 6px 0;
+}
+
+/* 壶把手 - 左侧弧形 */
+.teapot-handle {
+    position: absolute;
+    left: -16px;
+    top: 10px;
+    width: 16px;
+    height: 34px;
+    border: 4px solid #D4883A;
+    border-right: none;
+    border-radius: 10px 0 0 10px;
+    background: transparent;
+}
+
+/* 壶盖 - 顶部圆盖 */
+.teapot-lid {
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 44px;
+    height: 14px;
+    background: #D4883A;
+    border-radius: 50% 50% 4px 4px;
+    border: 3px solid #B06828;
+}
+
+/* 壶盖圆钮 */
+.teapot-lid::after {
+    content: "";
+    position: absolute;
+    top: -6px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 10px;
+    height: 8px;
+    background: #B06828;
+    border-radius: 50%;
+}
+
+
+/* ============================================================ */
+/* ========== 牛奶盒 - 右上 ========== */
+/* ============================================================ */
+/* 牛奶盒 - 绝对定位于 .scene 右上 (固定 px) */
+.milk-box {
+    right: 20px;
+    top: 20px;
+}
+
+.milk-box.pouring {
+    transform: rotate(-20deg);
+}
+
+/* 盒身 */
+.box-body {
+    width: 65px;
+    height: 85px;
+    background: #F5F5F5;
+    border: 4px solid #5B4A3F;
+    border-radius: 4px;
+    position: relative;
+    box-shadow: 0 4px 0 #B0B0B0;
+}
+
+.milk-box .container-label {
+    color: #4D96FF;
+    background: #E0EEFF;
+    border-color: #4D96FF;
+}
+
+/* 盒顶三角 */
+.box-top {
+    width: 0;
+    height: 0;
+    border-left: 32px solid transparent;
+    border-right: 32px solid transparent;
+    border-bottom: 14px solid #5B4A3F;
+    position: relative;
+    left: 1px;
+}
+
+.box-top::after {
+    content: "";
+    position: absolute;
+    top: 4px;
+    left: -28px;
+    width: 0;
+    height: 0;
+    border-left: 28px solid transparent;
+    border-right: 28px solid transparent;
+    border-bottom: 12px solid #F5F5F5;
+}
+
+/* 盒嘴 - 左侧出口 */
+.box-spout {
+    position: absolute;
+    left: -14px;
+    top: 0;
+    width: 14px;
+    height: 12px;
+    background: #F5F5F5;
+    border: 4px solid #5B4A3F;
+    border-right: none;
+    border-radius: 8px 0 0 0;
+}
+
+
+/* ============================================================ */
+/* ========== 糖罐 - 右中上 ========== */
+/* ============================================================ */
+/* 糖罐 - 绝对定位于 .scene 右中上 (固定 px) */
+.sugar-jar {
+    right: 20px;
+    top: 20px;
+}
+
+.sugar-jar.pouring {
+    transform: rotate(-25deg);
+}
+
+/* 罐身 */
+.jar-body {
+    width: 60px;
+    height: 55px;
+    background: #FFF9E6;
+    border: 4px solid #E8B830;
+    border-radius: 6px 6px 50% 50%;
+    position: relative;
+    box-shadow: 0 4px 0 #E8B830;
+}
+
+.sugar-jar .container-label {
+    color: #E8B830;
+    background: #FFF9E6;
+    border-color: #E8B830;
+}
+
+/* 罐盖 */
+.jar-lid {
+    width: 50px;
+    height: 10px;
+    background: #E8B830;
+    border: 3px solid #C89A20;
+    border-radius: 4px 4px 0 0;
+    margin: 0 auto;
+    position: relative;
+    left: 5px;
+}
+
+/* 罐盖圆钮 */
+.jar-lid::after {
+    content: "";
+    position: absolute;
+    top: -6px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 14px;
+    height: 8px;
+    background: #C89A20;
+    border-radius: 50%;
+}
+
+/* 罐嘴 - 左侧出口 */
+.jar-spout {
+    position: absolute;
+    left: -10px;
+    top: -2px;
+    width: 12px;
+    height: 10px;
+    background: #FFF9E6;
+    border: 4px solid #E8B830;
+    border-right: none;
+    border-radius: 6px 0 0 0;
+}
+
+
+/* ============================================================ */
+/* ========== 果酱瓶 - 右中下 ========== */
+/* ============================================================ */
+/* 果酱瓶 - 绝对定位于 .scene 右中下 (固定 px) */
+.jam-bottle {
+    right: 20px;
+    top: 20px;
+}
+
+.jam-bottle.pouring {
+    transform: rotate(-30deg);
+}
+
+/* 瓶身 */
+.bottle-body {
+    width: 55px;
+    height: 60px;
+    background: #FFF0F5;
+    border: 4px solid #FF6B9D;
+    border-radius: 6px 6px 40% 40%;
+    position: relative;
+    box-shadow: 0 4px 0 #FF6B9D;
+}
+
+.jam-bottle .container-label {
+    color: #FF6B9D;
+    background: #FFE0EC;
+    border-color: #FF6B9D;
+}
+
+/* 瓶颈 */
+.bottle-neck {
+    width: 22px;
+    height: 18px;
+    background: #FFE0EC;
+    border: 3px solid #FF6B9D;
+    border-bottom: none;
+    border-radius: 3px 3px 0 0;
+    margin: 0 auto;
+    position: relative;
+    left: 17px;
+}
+
+/* 瓶口 */
+.bottle-cap {
+    width: 28px;
+    height: 8px;
+    background: #FF6B9D;
+    border: 2px solid #CC5580;
+    border-radius: 3px;
+    margin: 0 auto;
+    position: relative;
+    left: 14px;
+}
+
+
+/* ============================================================ */
+/* ========== 小料碗 - 右下 ========== */
+/* ============================================================ */
+/* 小料碗 - 绝对定位于 .scene 右下 (固定 px) */
+.topping-bowl {
+    right: 20px;
+    top: 20px;
+    width: 100px;
+    height: 60px;
+    background: rgba(255, 255, 255, 0.45);
+    border: 4px solid #5B4A3F;
+    border-radius: 4px 4px 50px 50px;
+}
+
+.topping-bowl.pouring {
+    transform: rotate(-35deg);
+}
+
+/* 碗内珍珠 */
+.bowl-pearls {
+    position: absolute;
+    bottom: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 70px;
+    height: 30px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2px;
+}
+
+.bowl-pearl {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #2C1810;
+    border: 1.5px solid #5B4A3F;
+    position: relative;
+}
+
+.bowl-pearl::after {
+    content: "";
+    position: absolute;
+    top: 1px;
+    right: 1px;
+    width: 3px;
+    height: 3px;
+    background: rgba(255, 255, 255, 0.5);
+    border-radius: 50%;
+}
+
+.bowl-pearl.gone {
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+/* ========== 掉落的珍珠动画 ========== */
+.falling-pearl {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #2C1810;
+    border: 1.5px solid #5B4A3F;
+    z-index: 15;
+    pointer-events: none;
+}
+
+.falling-pearl::after {
+    content: "";
+    position: absolute;
+    top: 1px;
+    right: 1px;
+    width: 3px;
+    height: 3px;
+    background: rgba(255, 255, 255, 0.5);
+    border-radius: 50%;
+}
+
+/* 杯底堆积的珍珠 */
+.cup-pearl {
+    position: absolute;
+    border-radius: 50%;
+    background: #2C1810;
+    border: 1.5px solid #5B4A3F;
+    z-index: 5;
+    pointer-events: none;
+}
+
+.cup-pearl::after {
+    content: "";
+    position: absolute;
+    top: 1px;
+    right: 1px;
+    width: 3px;
+    height: 3px;
+    background: rgba(255, 255, 255, 0.5);
+    border-radius: 50%;
+}
+
+/* ========== 配方信息 ========== */
+.recipe-info { line-height: 2.2; color: #5B4A3F; width: 100%; }
+.recipe-info .recipe-placeholder { color: #B0A0B0; font-style: italic; }
+.recipe-row { display: flex; justify-content: space-between; padding: 6px 12px; border-bottom: 2px dashed #FFE0EC; border-radius: 8px; transition: background 0.2s; }
+.recipe-row:hover { background: #FFF5F8; }
+.recipe-label { color: #9B8A9E; font-weight: 600; }
+.recipe-value { font-weight: 700; color: #FF6B9D; }
+
+/* ========== 响应式布局 - 通过 .scene 缩放保持 px 定位一致 ========== */
+
+/* 平板竖屏及以下 */
+@media (max-width: 768px) {
+    h1 { font-size: 1.7rem; }
+    .subtitle { font-size: 1rem; margin-bottom: 24px; }
+    .card-list { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .card { padding: 12px 16px; border-radius: 16px; }
+    .card-name { font-size: 0.92rem; }
+    .make-content { flex-direction: column; align-items: center; min-height: auto; gap: 16px; }
+    .make-left, .make-right { width: 100%; }
+    .make-center { order: -1; }
+    .scene { transform: scale(0.85); transform-origin: center center; }
+    .success-box { padding: 32px 40px; }
+    .success-text { font-size: 1.5rem; }
+}
+
+/* 手机屏幕 */
+@media (max-width: 480px) {
+    h1 { font-size: 1.3rem; }
+    .subtitle { font-size: 0.88rem; }
+    .container { padding: 28px 12px; }
+    .card-list { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .card { padding: 10px 14px; border-width: 2px; border-radius: 14px; }
+    .card-name { font-size: 0.82rem; }
+    .make-page { padding: 12px; }
+    .make-left, .make-right { padding: 16px; border-radius: 20px; }
+    .btn-back, .btn-remake { padding: 10px 22px; font-size: 0.9rem; }
+    .success-box { padding: 24px 28px; border-radius: 24px; }
+    .success-text { font-size: 1.3rem; margin-bottom: 18px; }
+    .step-mascot { width: 64px; height: 64px; }
+    .scene { transform: scale(0.65); transform-origin: center center; }
+}
+
+
